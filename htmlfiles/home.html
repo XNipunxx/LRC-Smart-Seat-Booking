@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LRC Smart Seat Booking</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>LRC Smart Seat Booking</h1>
+        <p>Bennett University Learning Resource Centre</p>
+    </header>
+
+    <main>
+
+        <h2>Library Seat Availability</h2>
+
+        <p class="subtitle">
+            Find your seat. Scan the QR code. Start studying.
+        </p>
+
+        <div class="legend">
+            <span class="available-dot"></span> Available
+            <span class="occupied-dot"></span> Occupied
+        </div>
+
+        <div class="seat-container">
+
+            {% for seat in seats %}
+
+            <div class="seat-card {{ 'occupied' if seat.status == 'Occupied' else 'available' }}">
+
+                <h3>Seat {{ seat.id }}</h3>
+
+                <p class="status">{{ seat.status }}</p>
+
+                <img
+                    src="{{ url_for('static', filename='qrcodes/seat_' ~ seat.id ~ '.png') }}"
+                    alt="QR Code for Seat {{ seat.id }}"
+                >
+
+                <a href="{{ url_for('seat_page', seat_id=seat.id) }}">
+                    View Seat
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 LRC Smart Seat Booking | Bennett University</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

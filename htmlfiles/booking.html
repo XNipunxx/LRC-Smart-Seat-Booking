@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seat {{ seat.id }} | LRC</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>LRC Smart Seat Booking</h1>
+        <p>Bennett University</p>
+    </header>
+
+    <main class="seat-details">
+
+        <h2>Seat {{ seat.id }}</h2>
+
+        <h3 class="{{ 'occupied-text' if seat.status == 'Occupied' else 'available-text' }}">
+            {{ seat.status }}
+        </h3>
+
+        {% with messages = get_flashed_messages() %}
+
+            {% for message in messages %}
+
+                <p class="message">{{ message }}</p>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        {% if seat.status == 'Available' %}
+
+            <p>This seat is currently available.</p>
+
+            <form action="{{ url_for('book_seat', seat_id=seat.id) }}"
+                  method="POST">
+
+                <button type="submit">
+                    Book This Seat
+                </button>
+
+            </form>
+
+
+        {% elif seat.booked_by == session.get('student_id') %}
+
+            <p>You have booked this seat.</p>
+
+            <form action="{{ url_for('release_seat', seat_id=seat.id) }}"
+                  method="POST"
+                  onsubmit="return confirmRelease()">
+
+                <button type="submit" class="release-button">
+                    Release Seat
+                </button>
+
+            </form>
+
+
+        {% else %}
+
+            <p>
+                Sorry! This seat is currently booked by another student.
+            </p>
+
+        {% endif %}
+
+
+        <a href="/" class="back-link">
+            Back to All Seats
+        </a>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+
